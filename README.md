@@ -1,29 +1,67 @@
 # OCP Bandcamp Plugin
+<!-- agent-hint
+covers: what the plugin does, install, configuration and a Python example
+source: ovos_ocp_bandcamp_plugin/__init__.py, ovos_ocp_bandcamp_plugin/config.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This plugin lets OVOS Common Play (OCP) play Bandcamp URLs. It extracts the real stream URL at playback time.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) plugin lets the media player play a Bandcamp link.
+It is an OCP (OVOS Common Play) stream extractor.
+At playback time it reads the Bandcamp page and gives the player the address of the MP3 stream.
+The plugin does not search Bandcamp.
 
 ## Install
 
 ```bash
-pip install ovos-ocp-bandcamp-plugin
+uv pip install --prerelease=allow ovos-ocp-bandcamp-plugin
 ```
 
-## Usage
+The `--prerelease=allow` option is necessary.
+The newest stable release on PyPI requires `ovos-plugin-manager` below 1.0.0.
+The releases that accept later versions are prereleases.
 
-OCP loads this plugin through the `opm.ocp.extractor` entry point. No manual setup is needed.
+Install the plugin in the Python environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+The plugin needs an internet connection.
 
-The plugin handles a URL in two cases:
-- The URL contains `bandcamp.`.
-- The URL uses the `bandcamp//` stream extractor ID (sei) prefix, for example `bandcamp//https://artist.bandcamp.com/track/some-song`.
+## Configuration
 
-When OCP asks the plugin to extract a stream, the plugin calls [py_bandcamp](https://github.com/TigreGotico/py_bandcamp) to fetch the playable stream data.
+The plugin has no settings, and it needs no `mycroft.conf` entry.
+`ovos-plugin-manager` finds the plugin through its `opm.ocp.extractor` entry point.
+
+## Example
+
+```python
+from ovos_ocp_bandcamp_plugin import OCPBandcampExtractor
+
+extractor = OCPBandcampExtractor()
+print(extractor.validate_uri("https://artist.bandcamp.com/album/x"))  # True
+print(extractor.validate_uri("https://youtube.com/watch?v=x"))  # False
+```
+
+To get a stream, give `extract_stream` the address of a real track page:
+
+```python
+data = extractor.extract_stream("bandcamp//https://artist.bandcamp.com/track/some-song")
+stream = data["uri"]
+```
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Stream extraction](docs/stream-extraction.md) | The links that the plugin takes, the data that it returns, and its limits |
+| [Use from Python](docs/python.md) | The class, its methods, the OVOS loader and the entry points |
+| [OCP plugins, OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/ocp-plugins/) | The stream extractor plugins of OpenVoiceOS |
 
 ## Related projects
 
-- [TigreGotico/py_bandcamp](https://github.com/TigreGotico/py_bandcamp): the Bandcamp scraper this plugin uses to extract streams.
-- [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager): defines the `OCPStreamExtractor` template this plugin implements.
-- [OpenVoiceOS/ovos-ocp-youtube-plugin](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin): a sibling OCP stream extractor plugin for YouTube.
+- [LeMetadatarr/py_bandcamp](https://github.com/LeMetadatarr/py_bandcamp): the Bandcamp scraper that reads the page.
+- [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager): defines the `OCPStreamExtractor` template and loads the plugin.
+- [OpenVoiceOS/ovos-media-provider-bandcamp](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp): searches Bandcamp for the OCP pipeline.
+- [OpenVoiceOS/ovos-ocp-youtube-plugin](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin): the stream extractor plugin for YouTube.
 
 ## License
 
-Apache-2.0
+[Apache-2.0](LICENSE)
