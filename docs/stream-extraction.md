@@ -60,7 +60,7 @@ The [source of `get_stream_data`](https://github.com/LeMetadatarr/py_bandcamp/bl
 | `uri` | The address of the 128 kbit/s MP3 stream (`mp3-128`) |
 | `title` | The name in the page data |
 | `artist` | The artist name |
-| `album_name` | The album name |
+| `album_name` | The album name for a track link. `None` for an album link, where `title` holds the album name |
 | `image` | The image in the page data |
 | `url` | The page address |
 | `tags` | The keywords and tags of the page |

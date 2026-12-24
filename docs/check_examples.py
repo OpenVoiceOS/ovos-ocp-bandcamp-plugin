@@ -59,6 +59,8 @@ domain = next(n.left.value for n in ast.walk(methods["is_bandcamp"])
               if isinstance(n, ast.Compare))
 compare("domain in validate_uri row", re.findall(r"`([^`]+)`", row("validate_uri(uri)"))[1:],
         [*seis, domain])
+compare("domain in is_bandcamp row", re.findall(r"`([^`]+)`", row("is_bandcamp(url)")),
+        ["True", domain, "False"])
 
 renames = re.findall(r'data\["(\w+)"\] = data\.pop\("(\w+)"\)', source)
 compare("renamed key", re.findall(r"renames its `(\w+)` key to `(\w+)`", extraction_page),
