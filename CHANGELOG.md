@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.6a2](https://github.com/OpenVoiceOS/ovos-ocp-bandcamp-plugin/tree/0.0.6a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-bandcamp-plugin/compare/0.0.6a1...0.0.6a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#28](https://github.com/OpenVoiceOS/ovos-ocp-bandcamp-plugin/pull/28) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a1](https://github.com/OpenVoiceOS/ovos-ocp-bandcamp-plugin/tree/0.0.6a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-bandcamp-plugin/compare/0.0.5a1...0.0.6a1)
